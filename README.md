@@ -26,23 +26,23 @@ Todo se configura en **wp-admin → Dox Plugins → Sales Booster**.
 
 ## Actualizaciones automáticas
 
-El plugin incluye [Plugin Update Checker v5.7](https://github.com/YahnisElsts/plugin-update-checker) apuntando a las **releases** de este repositorio (público), así que **no requiere ninguna configuración ni token**: las actualizaciones aparecen en la pantalla normal de plugins de WordPress, igual que cualquier otro. Puedes forzar la comprobación con **"Ver detalles / Buscar actualizaciones"** en la fila del plugin.
+El plugin incluye [Plugin Update Checker v5.7](https://github.com/YahnisElsts/plugin-update-checker) leyendo el archivo `info.json` que el workflow adjunta a cada **release** de este repositorio (público), así que **no requiere ninguna configuración ni token**: las actualizaciones aparecen en la pantalla normal de plugins de WordPress, igual que cualquier otro. Puedes forzar la comprobación con **"Ver detalles / Buscar actualizaciones"** en la fila del plugin.
 
 ## Publicar una nueva versión (mantenedor)
 
-1. Sube el número de versión en **dos** sitios: header `Version:` de `dox-sales-booster.php` (y la constante `DSB_VERSION`) y `Stable tag:` de `readme.txt`. Añade la entrada al changelog.
+1. Sube el número de versión en **dos** sitios: header `Version:` de `dox-sales-booster.php` (y la constante `DSB_VERSION`) y `Stable tag:` de `readme.txt`. Añade la entrada al changelog de `readme.txt` (`= x.y.z =`): el workflow falla si falta, porque con ella arma el `info.json`.
 2. Commit + tag + push:
    ```bash
    git commit -am "v1.2.1"
    git tag v1.2.1
    git push && git push --tags
    ```
-3. El workflow de GitHub Actions (`.github/workflows/release.yml`) crea la **release** con un ZIP limpio (`dox-sales-booster.zip`) adjunto.
+3. El workflow de GitHub Actions (`.github/workflows/release.yml`) crea la **release** con un ZIP limpio (`dox-sales-booster.zip`) y el `info.json` adjuntos.
 4. Los sitios detectan la actualización en unas horas (WordPress consulta ~2 veces al día), o al instante con el enlace **Buscar actualizaciones**.
 
 Notas:
 - El tag debe empezar por `v` (p. ej. `v1.2.1`) y **coincidir** con la versión del header (el workflow lo valida).
-- PUC usa el asset ZIP de la release (`enableReleaseAssets`), así que el paquete no arrastra `.github/` ni archivos de desarrollo.
+- PUC lee `info.json` (modo JSON) y de ahí toma el ZIP de la release, así que el paquete no arrastra `.github/` ni archivos de desarrollo. Esa lectura sale de github.com y no cuenta contra el límite de la API de GitHub.
 
 ## Estructura
 

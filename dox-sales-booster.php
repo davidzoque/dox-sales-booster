@@ -3,7 +3,7 @@
  * Plugin Name:       Dox Sales Booster
  * Plugin URI:        https://doxstudio.com
  * Description:       Adds purchase notifications, live viewing counter, recent sales counter, real low-stock urgency and a free-shipping progress bar to WooCommerce to boost conversions with social proof.
- * Version:           1.7.5
+ * Version:           1.7.6
  * Author:            Dox Studio
  * Author URI:        https://doxstudio.com
  * License:           GPL v2 or later
@@ -20,7 +20,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'DSB_VERSION', '1.7.5' );
+define( 'DSB_VERSION', '1.7.6' );
 define( 'DSB_PATH', plugin_dir_path( __FILE__ ) );
 define( 'DSB_URL',  plugin_dir_url( __FILE__ ) );
 
@@ -110,23 +110,18 @@ add_action( 'elementor/widgets/register', function ( $manager ) {
 } );
 
 // ─── Auto-actualizaciones desde GitHub (Plugin Update Checker) ────────────────
-// El plugin se actualiza desde las releases del repo de GitHub, no desde
-// WordPress.org. Para repos privados, define el token en wp-config.php:
-//     define( 'DSB_GITHUB_TOKEN', 'github_pat_xxxxxxxx' );
-// (fine-grained PAT con permiso de solo lectura de "Contents" sobre el repo)
+// El plugin lee un info.json estático que el workflow adjunta a cada release.
+// Esa descarga sale de github.com y no cuenta contra el límite de 60 peticiones
+// por hora de la API REST de GitHub, que se agotaría con muchas webs en la misma
+// IP. La ruta larga hace que PUC use el modo JSON y no el modo GitHub. El slug no
+// cambia, así que la opción guardada external_updates-dox-sales-booster se conserva.
 $dsb_puc = DSB_PATH . 'vendor/plugin-update-checker/plugin-update-checker.php';
 if ( file_exists( $dsb_puc ) ) {
     require_once $dsb_puc;
 
     $dsb_update_checker = \YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
-        'https://github.com/davidzoque/dox-sales-booster/', // ← ajusta usuario/organización si tu repo vive en otra cuenta
+        'https://github.com/davidzoque/dox-sales-booster/releases/latest/download/info.json',
         __FILE__,
         'dox-sales-booster'
     );
-    $dsb_update_checker->setBranch( 'main' );
-    // Usa el ZIP limpio que el workflow de GitHub Actions adjunta a cada release
-    $dsb_update_checker->getVcsApi()->enableReleaseAssets();
-    if ( defined( 'DSB_GITHUB_TOKEN' ) && DSB_GITHUB_TOKEN ) {
-        $dsb_update_checker->setAuthentication( DSB_GITHUB_TOKEN );
-    }
 }

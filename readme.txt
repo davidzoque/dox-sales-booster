@@ -4,7 +4,7 @@ Tags: woocommerce, sales, urgency, popup, social proof, conversion
 Requires at least: 5.9
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.7.5
+Stable tag: 1.7.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -112,6 +112,9 @@ Yes. The "people viewing" number is generated in the visitor's browser and store
 5. Elementor widgets panel
 
 == Changelog ==
+
+= 1.7.6 =
+* Updates are now read from a static file attached to each GitHub release (`info.json`) instead of the GitHub API, so checking for updates on demand no longer runs into GitHub's hourly request limit, which every site on the same server shares.
 
 = 1.7.5 =
 * The simulated purchase popup never shows products a shopper cannot buy: out of stock, without a price or not purchasable are always skipped, and the list is refreshed when stock changes.
@@ -234,6 +237,9 @@ Yes. The "people viewing" number is generated in the visitor's browser and store
 * Mobile-responsive popup with configurable display duration.
 
 == Upgrade Notice ==
+
+= 1.7.6 =
+Internal change: updates are read from a static release file instead of the GitHub API. Your settings do not change.
 
 = 1.7.5 =
 The simulated popup no longer shows out-of-stock, price-less or unpurchasable products. Your saved settings do not change.
